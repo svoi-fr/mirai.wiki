@@ -25,20 +25,30 @@ The LLM we're going with at this moment is [Mistral AI](https://docs.mistral.ai/
   - **Related Backlog User Stories**:
     - User Story 1: Conversational Capability and Accurate Answers
     - User Story 2: Context-Aware Conversation
+    - User Story 7: User Profiling for Contextual Responses
     - User Story 8: User Feedback
   - **System Requirements**:
+    - Personalized user experience
+    - Status-based information
     - Enhanced language model performance
     - Accurate and relevant responses
   - **Issues and Tasks**:
     - **Prompt Adaptation**:
       - **Issue**: Current prompts are written for ChatGPT but using Mistral AI.
-      - **Task**: Adapt existing prompts to be compatible with Mistral AI and implement new LLM flows for enhanced querying.
+      - **Task**: Adapt existing prompts to be compatible with Mistral AI and implement new LLM flows for enhanced querying.  
+    - **Define and Implement User Flows**:
+      - **Issue**: Different needs for procedures, locations, organizations, jobs, housing, etc.
+      - **Task**: Develop specific interaction flows for various needs and ensure these flows are intuitive.
+    - **User Status Integration**:
+      - **Issue**: Need tailored information based on user status.
+      - **Task**: Query users about their status, tailor responses based on status, and develop algorithms to prioritize relevant information.
     - **Custom Model Fine-Tuning**:
       - **Issue**: Need for improved querying.
       - **Task**: Consider fine-tuning a custom Mistral model to better match project requirements.
     - **Self-Hosting LLM**:
       - **Issue**: Sending data to external LLM services.
       - **Task**: Set up self-hosting for the LLM to keep data processing entirely within the system and avoid external data transfer.
+
 
 #### 3. Data Relevancy and User Location Identification
 Current system works very well in retrieving relevant information regarding general issues. But it does not take into account the specifics of user situation. And it needs improvement on it's results ranking.
@@ -101,6 +111,8 @@ Current web crawler connector has a number of issues. First of all, there is no 
       - **Task**: Develop a system to catalog documents based on type, with metadata such as contact details and opening hours. Create an admin panel to view, tag, and organize documents.
 
 #### 6. Deployment and Overall Architecture
+In it's testing configuration, the system runs on a moderately powerful VPS. Indexer is a heavy consumer - embeddings have to be generated constantly. Docker compositor setup could be modified to run the components independently. Danswer already supports [kubertenes](https://docs.danswer.dev/resourcing) deployment, another possible solution could be hosting the embedder on a different service.
+
 - **Challenge**: Optimizing the deployment architecture and resource allocation to reduce latency and improve performance.
   - **Related Backlog User Stories**:
     - User Story 2: Context-Aware Conversation
@@ -116,25 +128,7 @@ Current web crawler connector has a number of issues. First of all, there is no 
       - **Issue**: Potential need for external hosting.
       - **Task**: Explore options for hosting the embedder model and potentially the LLM separately, ensuring cost-effective solutions while maintaining optimal performance.
 
-#### 7. User-Specific Flows and Status-Based Customization
-- **Challenge**: Creating different user flows based on user needs and statuses.
-  - **Related Backlog User Stories**:
-    - User Story 1: Conversational Capability and Accurate Answers
-    - User Story 2: Context-Aware Conversation
-    - User Story 5: Temporary Session/Conversation Content
-    - User Story 7: User Profiling for Contextual Responses
-  - **System Requirements**:
-    - Personalized user experience
-    - Status-based information
-  - **Issues and Tasks**:
-    - **Define and Implement User Flows**:
-      - **Issue**: Different needs for procedures, locations, organizations, jobs, housing, etc.
-      - **Task**: Develop specific interaction flows for various needs and ensure these flows are intuitive.
-    - **User Status Integration**:
-      - **Issue**: Need tailored information based on user status.
-      - **Task**: Query users about their status, tailor responses based on status, and develop algorithms to prioritize relevant information.
-
-#### 8. Integration of Telegram Data
+#### 7. Integration of Telegram Data
 - **Challenge**: Analyzing and integrating data from Telegram public groups while ensuring privacy.
   - **Related Backlog User Stories**:
     - User Story 4: Group Chat Integration
@@ -159,7 +153,7 @@ Current web crawler connector has a number of issues. First of all, there is no 
       - **Issue**: Group admins need to specify questions for auto-answers and filter trivial requests.
       - **Task**: Allow group admins to specify questions for automatic answers and implement a flow to use the bot as a front for contact lines, escalating to live operators for urgent issues like abuse or legal assistance.
 
-#### 9. Web Frontend Implementation
+#### 8. Web Frontend Implementation
 - **Challenge**: Providing a searchable interface for collected guides on websites and an admin back office.
   - **Related Backlog User Stories**:
     - User Story 3: Deployment on Instant Messaging Platforms
@@ -177,7 +171,7 @@ Current web crawler connector has a number of issues. First of all, there is no 
       - **Issue**: Need for a robust admin interface to manage data and chatbot interactions.
       - **Task**: Develop an admin back office interface for system administrators and group chat moderators to manage documents, view and tag resources, and monitor chatbot interactions.
 
-#### 10. Automated Content Generation for Promotion
+#### 9. Automated Content Generation for Promotion
 - **Challenge**: Generating and promoting content to raise awareness about human rights and the chatbot's capabilities.
   - **Related Backlog User Stories**:
     - User Story 12: NGO Integration
@@ -192,7 +186,7 @@ Current web crawler connector has a number of issues. First of all, there is no 
       - **Issue**: Regularly generating and posting content to promote the chatbot.
       - **Task**: Set up an automated Telegram channel to post generated articles. Schedule regular content updates and ensure the articles are engaging and informative.
 
-#### 11. Financial Sustainability
+#### 10. Financial Sustainability
 - **Challenge**: Securing funding and managing expenses.
   - **Related Backlog User Stories**:
     - User Story 12: NGO Integration
