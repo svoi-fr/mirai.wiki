@@ -91,7 +91,7 @@ Indexed docs are available in different languages. Embedding model and the LLM c
       - **Task**: Modify the document retrieval flow to prioritize documents available in the user's language.
 
 #### 5. Web Scraping and Data Organization
-Current web crawler connector has a number of issues. First of all, there is no boilerplate code removal. So it gets indexed along with everything else - both putting extra workload on the system, and reducing efficiency of document retrieval. There is no scraper caching mechanishm implemented. The algorithm has to be changed - so that it doesn't crawl thousands of pages every time it's launched. And admin-side, there is currently no way to view Vespa chunk contents or to organize or edit meta-tags, or to assure they're attributed correctly. This functionality is essential as new database features are implemented.
+Current web crawler connector has a number of issues. First of all, there is no boilerplate code removal. So it gets indexed along with everything else - both putting extra workload on the system, and reducing efficiency of document retrieval. There is no scraper caching mechanishm implemented. The algorithm has to be changed - so that it doesn't crawl thousands of pages every time it's launched.
 
 - **Challenge**: Sorting out boilerplate text, identifying metatags, and organizing data effectively.
   - **Related Backlog User Stories**:
@@ -129,6 +129,8 @@ In it's testing configuration, the system runs on a moderately powerful VPS. Ind
       - **Task**: Explore options for hosting the embedder model and potentially the LLM separately, ensuring cost-effective solutions while maintaining optimal performance.
 
 #### 7. Integration of Telegram Data
+Our colleagues at [AskRobot](https://move.askrobot.io/) offered to assist with implementing Telegram group search. The system works quite well in group search. But since the bot is to be deployed on public channels, some additional data processing needs to be implemented to analyse the messages on-line, without compromising computational capacity of the system.
+
 - **Challenge**: Analyzing and integrating data from Telegram public groups while ensuring privacy.
   - **Related Backlog User Stories**:
     - User Story 4: Group Chat Integration
@@ -154,6 +156,8 @@ In it's testing configuration, the system runs on a moderately powerful VPS. Ind
       - **Task**: Allow group admins to specify questions for automatic answers and implement a flow to use the bot as a front for contact lines, escalating to live operators for urgent issues like abuse or legal assistance.
 
 #### 8. Web Frontend Implementation
+The system includes a back office web front for managing the connectors, and various system settings. Newly added modules should have their own settings panels. Instruments should be added to sort through the data, display it, and modify the meta. There is currently no way to view Vespa chunk contents or to organize or edit meta-tags, or to assure they're attributed correctly. This functionality is essential as new database features are implemented.
+
 - **Challenge**: Providing a searchable interface for collected guides on websites and an admin back office.
   - **Related Backlog User Stories**:
     - User Story 3: Deployment on Instant Messaging Platforms
@@ -172,6 +176,8 @@ In it's testing configuration, the system runs on a moderately powerful VPS. Ind
       - **Task**: Develop an admin back office interface for system administrators and group chat moderators to manage documents, view and tag resources, and monitor chatbot interactions.
 
 #### 9. Automated Content Generation for Promotion
+The system could provide well-sourced articles on a variety of topics. This could be used for promotion, demonstrating the capabilites, and can by implemented by setting up an automated Telegram channel. This is also an opportunity to produce targeted content covering rarely covered topics.
+
 - **Challenge**: Generating and promoting content to raise awareness about human rights and the chatbot's capabilities.
   - **Related Backlog User Stories**:
     - User Story 12: NGO Integration
@@ -187,6 +193,7 @@ In it's testing configuration, the system runs on a moderately powerful VPS. Ind
       - **Task**: Set up an automated Telegram channel to post generated articles. Schedule regular content updates and ensure the articles are engaging and informative.
 
 #### 10. Financial Sustainability
+Gotto get some cash to keep the servers running, pay for tokens. Ideally, sustainable funding should be secured to keep it running for a period even after the system is delivered. Some development work will need to be outsourced - which should be budgeted for as well.
 - **Challenge**: Securing funding and managing expenses.
   - **Related Backlog User Stories**:
     - User Story 12: NGO Integration
@@ -195,4 +202,5 @@ In it's testing configuration, the system runs on a moderately powerful VPS. Ind
   - **Issues and Tasks**:
     - **Funding Strategy**:
       - **Issue**: Current minimal expenses but need for sustainable funding.
+      - **Task**: Identify operational expenses, make projections, factor in scaling
       - **Task**: Identify potential grants and sponsors, develop a financial plan to ensure long-term sustainability.
