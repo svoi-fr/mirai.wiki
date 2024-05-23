@@ -1,6 +1,8 @@
 Current document outlines the technical challenges, issues to be resolved, and features to be implemented.
 
 #### 1. Knowledge Base Management with Vespa AI
+[Vespa AI](https://docs.vespa.ai/) is used for data storage and indexing. When there is a request, there is a yql query going into the database, retrieving the document chunks. Each chunk is identified by two embedding vectors: one for page title, another for text within the chunk. These are generated using [intfloat/multilingual-e5-base](https://huggingface.co/intfloat/multilingual-e5-base) model. Keyword search is performed as well. Current database schema and current ranking formula is defined in [danswer_chunk.sd](https://github.com/svoi-fr/mirai/blob/main/backend/danswer/document_index/vespa/app_config/schemas/danswer_chunk.sd). The driver is found in [index.py](https://github.com/svoi-fr/mirai/blob/main/backend/danswer/document_index/vespa/index.py) 
+
 - **Challenge**: Enhancing search capabilities to include various metadata such as conversation topics, user location, legal status, etc.
   - **Related Backlog User Stories**: 
     - User Story 1: Conversational Capability and Accurate Answers
@@ -17,6 +19,8 @@ Current document outlines the technical challenges, issues to be resolved, and f
       - **Task**: Create and test prompts that utilize the newly tagged metadata.
 
 #### 2. Large Language Model (LLM) Adaptation
+The LLM we're going with at this moment is [Mistral AI](https://docs.mistral.ai/). It has a range of nice, lightweight, and open-source models. The models can be fine-tuned. Their API is cheap, fast, and their privacy policy is good. That said, the base Danswer stack is tuned to ChatGPT. As such, some modifications have to be made to it's [LLM flows](https://github.com/svoi-fr/mirai/tree/main/backend/danswer/llm) and [prompts](https://github.com/svoi-fr/mirai/tree/main/backend/danswer/prompts). Furthermore, new prompts and llm actions have to be added to accommodate changes done to the Vespa indexing system.
+
 - **Challenge**: Adapting current prompts and implementing new LLM flows for better querying of Vespa using NED values and metatags.
   - **Related Backlog User Stories**:
     - User Story 1: Conversational Capability and Accurate Answers
@@ -37,6 +41,10 @@ Current document outlines the technical challenges, issues to be resolved, and f
       - **Task**: Set up self-hosting for the LLM to keep data processing entirely within the system and avoid external data transfer.
 
 #### 3. Data Relevancy and User Location Identification
+Current system works very well in retrieving relevant information regarding general issues. But it does not take into account the specifics of user situation. And it needs improvement on it's results ranking.
+
+One of the issues - is that it does not take into account recency of information. A lot of data being parsed is outdated. The algorithm includes sorting by date - but only the retrieval date, not when the document had been published. Some techniques have to be implemented to date the documents correctly. Relevant meta-data should be identified from the documents and used in ranking as well.
+
 - **Challenge**: Ensuring that search results are relevant and up-to-date, and tailoring results based on user location.
   - **Related Backlog User Stories**:
     - User Story 1: Conversational Capability and Accurate Answers
@@ -55,6 +63,8 @@ Current document outlines the technical challenges, issues to be resolved, and f
       - **Task**: Develop a system to query the user’s location, integrate location data into search algorithms, and create algorithms to differentiate location-sensitive and country-wide information.
 
 #### 4. Multi-Language Detection and Prioritization
+Indexed docs are available in different languages. Embedding model and the LLM can handle it. But still, the system requires insuring that it functions correctly - providing replies, and prioritizing references in language that the user can understand.
+
 - **Challenge**: Implementing language detection in conversation treatment and document retrieval flows, prioritizing documents in the user's language.
   - **Related Backlog User Stories**:
     - User Story 1: Conversational Capability and Accurate Answers
@@ -71,6 +81,8 @@ Current document outlines the technical challenges, issues to be resolved, and f
       - **Task**: Modify the document retrieval flow to prioritize documents available in the user's language.
 
 #### 5. Web Scraping and Data Organization
+Current web crawler connector has a number of issues. First of all, there is no boilerplate code removal. So it gets indexed along with everything else - both putting extra workload on the system, and reducing efficiency of document retrieval. There is no scraper caching mechanishm implemented. The algorithm has to be changed - so that it doesn't crawl thousands of pages every time it's launched. And admin-side, there is currently no way to view Vespa chunk contents or to organize or edit meta-tags, or to assure they're attributed correctly. This functionality is essential as new database features are implemented.
+
 - **Challenge**: Sorting out boilerplate text, identifying metatags, and organizing data effectively.
   - **Related Backlog User Stories**:
     - User Story 2: Context-Aware Conversation
