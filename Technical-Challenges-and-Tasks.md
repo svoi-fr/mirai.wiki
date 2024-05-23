@@ -19,7 +19,7 @@ Current document outlines the technical challenges, issues to be resolved, and f
       - **Task**: Create and test prompts that utilize the newly tagged metadata.
 
 #### 2. Large Language Model (LLM) Adaptation
-The LLM we're going with at this moment is [Mistral AI](https://docs.mistral.ai/). It has a range of nice, lightweight, and open-source models. The models can be fine-tuned. Their API is cheap, fast, and their privacy policy is good. That said, the base Danswer stack is tuned to ChatGPT. As such, some modifications have to be made to it's [LLM flows](https://github.com/svoi-fr/mirai/tree/main/backend/danswer/llm) and [prompts](https://github.com/svoi-fr/mirai/tree/main/backend/danswer/prompts). Furthermore, new prompts and llm actions have to be added to accommodate changes done to the Vespa indexing system.
+The LLM we're going with at this moment is [Mistral AI](https://docs.mistral.ai/). It has a range of nice, lightweight, and open-source models. The models can be fine-tuned. Their API is cheap, fast, and their privacy policy is good. That said, the base Danswer stack is tuned to ChatGPT. As such, some modifications have to be made to it's [LLM flows](https://github.com/svoi-fr/mirai/tree/main/backend/danswer/llm) and [prompts](https://github.com/svoi-fr/mirai/tree/main/backend/danswer/prompts). Furthermore, new prompts and llm actions have to be added to accommodate changes done to the Vespa [indexing system](https://github.com/svoi-fr/mirai/wiki/Technical-Challenges-and-Tasks#1-knowledge-base-management-with-vespa-ai).
 
 - **Challenge**: Adapting current prompts and implementing new LLM flows for better querying of Vespa using NED values and metatags.
   - **Related Backlog User Stories**:
@@ -51,7 +51,7 @@ The LLM we're going with at this moment is [Mistral AI](https://docs.mistral.ai/
 
 
 #### 3. Data Relevancy and User Location Identification
-Current system works very well in retrieving relevant information regarding general issues. But it does not take into account the specifics of user situation. And it needs improvement on it's results ranking.
+Current system works very well in retrieving relevant information regarding general issues. But it does not take into account the specifics of user situation. And it needs improvement on it's [results ranking](https://github.com/svoi-fr/mirai/wiki/Technical-Challenges-and-Tasks#1-knowledge-base-management-with-vespa-ai).
 
 One of the issues - is that it does not take into account recency of information. A lot of data being parsed is outdated. The algorithm includes sorting by date - but only the retrieval date, not when the document had been published. Some techniques have to be implemented to date the documents correctly. Relevant meta-data should be identified from the documents and used in ranking as well.
 
@@ -73,7 +73,7 @@ One of the issues - is that it does not take into account recency of information
       - **Task**: Develop a system to query the user’s location, integrate location data into search algorithms, and create algorithms to differentiate location-sensitive and country-wide information.
 
 #### 4. Multi-Language Detection and Prioritization
-Indexed docs are available in different languages. Embedding model and the LLM can handle it. But still, the system requires insuring that it functions correctly - providing replies, and prioritizing references in language that the user can understand.
+Indexed docs are available in different languages. Embedding model and the [LLM](https://github.com/svoi-fr/mirai/wiki/Technical-Challenges-and-Tasks#2-large-language-model-llm-adaptation) can handle it. But still, the system requires ensuring that it functions correctly - providing replies, and prioritizing references in language that the user can understand.
 
 - **Challenge**: Implementing language detection in conversation treatment and document retrieval flows, prioritizing documents in the user's language.
   - **Related Backlog User Stories**:
@@ -91,7 +91,7 @@ Indexed docs are available in different languages. Embedding model and the LLM c
       - **Task**: Modify the document retrieval flow to prioritize documents available in the user's language.
 
 #### 5. Web Scraping and Data Organization
-Current web crawler connector has a number of issues. First of all, there is no boilerplate code removal. So it gets indexed along with everything else - both putting extra workload on the system, and reducing efficiency of document retrieval. There is no scraper caching mechanishm implemented. The algorithm has to be changed - so that it doesn't crawl thousands of pages every time it's launched.
+Current web crawler connector has a number of issues. First of all, there is no boilerplate code removal. So it gets indexed along with everything else - both putting extra workload on the system, and reducing efficiency of document retrieval. There is no scraper caching mechanishm implemented. The algorithm has to be changed - so that it doesn't crawl thousands of pages every time it's launched. Scraper [front end](https://github.com/svoi-fr/mirai/wiki/Technical-Challenges-and-Tasks#8-web-frontend-implementation) should be update as well.
 
 - **Challenge**: Sorting out boilerplate text, identifying metatags, and organizing data effectively.
   - **Related Backlog User Stories**:
@@ -111,7 +111,7 @@ Current web crawler connector has a number of issues. First of all, there is no 
       - **Task**: Develop a system to catalog documents based on type, with metadata such as contact details and opening hours. Create an admin panel to view, tag, and organize documents.
 
 #### 6. Deployment and Overall Architecture
-In it's testing configuration, the system runs on a moderately powerful VPS. Indexer is a heavy consumer - embeddings have to be generated constantly. Docker compositor setup could be modified to run the components independently. Danswer already supports [kubertenes](https://docs.danswer.dev/resourcing) deployment, another possible solution could be hosting the embedder on a different service.
+In it's testing configuration, the system runs on a moderately powerful VPS. Indexer is a [heavy consumer](https://github.com/svoi-fr/mirai/wiki/Technical-Challenges-and-Tasks#1-knowledge-base-management-with-vespa-ai) - embeddings have to be generated constantly. Docker compositor setup could be modified to run the components independently. Danswer already supports [kubertenes](https://docs.danswer.dev/resourcing) deployment, another possible solution could be hosting the embedder on a different service.
 
 - **Challenge**: Optimizing the deployment architecture and resource allocation to reduce latency and improve performance.
   - **Related Backlog User Stories**:
@@ -129,7 +129,7 @@ In it's testing configuration, the system runs on a moderately powerful VPS. Ind
       - **Task**: Explore options for hosting the embedder model and potentially the LLM separately, ensuring cost-effective solutions while maintaining optimal performance.
 
 #### 7. Integration of Telegram Data
-Our colleagues at [AskRobot](https://move.askrobot.io/) offered to assist with implementing Telegram group search. The system works quite well in group search. But since the bot is to be deployed on public channels, some additional data processing needs to be implemented to analyse the messages on-line, without compromising computational capacity of the system.
+Our colleagues at [AskRobot](https://move.askrobot.io/) offered to assist with implementing Telegram group search. The system works quite well in group search. But since the bot is to be deployed on public channels, some additional data processing needs to be implemented to [analyse the messages](https://github.com/svoi-fr/mirai/wiki/Technical-Challenges-and-Tasks#2-large-language-model-llm-adaptation) on-line, without compromising computational capacity of the system.
 
 - **Challenge**: Analyzing and integrating data from Telegram public groups while ensuring privacy.
   - **Related Backlog User Stories**:
