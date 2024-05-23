@@ -1,3 +1,5 @@
+Current document outlines the technical challenges, issues to be resolved, and features to be implemented.
+
 #### 1. Knowledge Base Management with Vespa AI
 - **Challenge**: Enhancing search capabilities to include various metadata such as conversation topics, user location, legal status, etc.
   - **Related Backlog User Stories**: 
