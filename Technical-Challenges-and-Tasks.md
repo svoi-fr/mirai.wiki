@@ -156,7 +156,7 @@ Our colleagues at [AskRobot](https://move.askrobot.io/) offered to assist with i
       - **Task**: Allow group admins to specify questions for automatic answers and implement a flow to use the bot as a front for contact lines, escalating to live operators for urgent issues like abuse or legal assistance.
 
 #### 8. Web Frontend Implementation
-The system includes a back office web front for managing the connectors, and various system settings. Newly added modules should have their own settings panels. Instruments should be added to sort through the data, display it, and modify the meta. There is currently no way to view Vespa chunk contents or to organize or edit meta-tags, or to assure they're attributed correctly. This functionality is essential as new database features are implemented.
+The system includes a back office web front for managing the [connectors](https://github.com/svoi-fr/mirai/wiki/Technical-Challenges-and-Tasks#5-web-scraping-and-data-organization), and various system settings. Newly added modules should have their own settings panels. Instruments should be added to sort through the data, display it, and modify the meta. There is currently no way to view Vespa chunk contents or to organize or edit meta-tags, or to assure they're attributed correctly. This functionality is essential as new database features are implemented.
 
 - **Challenge**: Providing a searchable interface for collected guides on websites and an admin back office.
   - **Related Backlog User Stories**:
