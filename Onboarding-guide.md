@@ -1,7 +1,7 @@
-# Stack description and technologies/libraries used
+## Stack description and technologies/libraries used
 The stack of MirAI is built on top of [Danswer](https://docs.danswer.dev). The system consists of [Vespa AI](https://docs.vespa.ai/) vector database, [PostgreSQL](https://www.postgresql.org/docs/) for various service functions such as storing the settings, keeping track of indexing jobs, and session management. The system is also running two embedding model server instances - currently set to use [intfloat/multilingual-e5-base](https://huggingface.co/intfloat/multilingual-e5-base). The LLM functions are provided by [Mistral API](https://docs.mistral.ai/) hooked up using [LiteLLM](https://litellm.vercel.app/docs/providers/mistral). The admin back-end is running on [Next](https://nextjs.org/)/[Tailwind](https://tailwindcss.com/), hosted using [nginx](https://nginx.org/en/docs/). The system overview is posted on [danswer docs](https://docs.danswer.dev/system_overview).
 
-# Deployment
+## Deployment
 In order to deploy the system, you can follow the danswer [quickstart guide](https://docs.danswer.dev/quickstart). Locally, you can just git clone the repository `git clone https://github.com/svoi-fr/mirai`
 
 Specific settings are stored in .env file in [mirai/deployment/docker_compose](https://github.com/svoi-fr/mirai/tree/main/deployment/docker_compose) directory. It's mostly based on [env.multilingual.template](https://github.com/svoi-fr/mirai/blob/main/deployment/docker_compose/env.multilingual.template) to enable multilingual support. Other settings include selecting Mistral API as default LLM provider, and adding necessary authentication details for the Telegram bot. Authentication is switched to basic - to allow running the web admin panel locally.
@@ -42,7 +42,7 @@ AUTH_TYPE=basic
 
 Note that the stack is very resource-hungry, requiring minimum 16 gig of RAM - and hanging the CPU if any indexing jobs are run. So it is not advised to attempt to launch the entire thing locally. Instead, you can set up an SSH tunnel to the server that the stack is running on, and launch most components locally.
 
-# Docker compositor set-up
+## Docker compositor set-up
 The stack can be brought up running the following command from mirai/deployment/docker_compose.
 ```
 docker compositor -f docker-compose.dev.yml -p mirai up --build --force-recrate
@@ -60,51 +60,51 @@ fd8a5ec4e2ec   danswer/danswer-web-server:latest     "docker-entrypoint.s…"   
 83f81e0fcf7b   danswer/danswer-model-server:latest   "/bin/sh -c 'if [ \"f…"   25 hours ago   Up 25 hours   0.0.0.0:9000->9000/tcp, :::9000->9000/tcp                                                  mirai-inference_model_server-1
 cff82e4154b2   vespaengine/vespa:8.277.17            "/usr/local/bin/star…"    25 hours ago   Up 25 hours   0.0.0.0:8081->8081/tcp, :::8081->8081/tcp, 0.0.0.0:19071->19071/tcp, :::19071->19071/tcp   mirai-index-1
 ```
-## Back-end
+### Back-end
 [Docker file](https://github.com/svoi-fr/mirai/blob/main/backend/Dockerfile)
 These run the backend functions, including any background applications such as - including any background modules such as the [Telegram bot application]()
-### **API Server**
+#### **API Server**
 
 - **Image:** `mirai-backend:latest`
 - **Role:** Runs database migrations with Alembic and starts the Uvicorn server hosting the main API.
 
-### **Background Service**
+#### **Background Service**
 - **Image:** `mirai-backend:latest`
 - **Role:** Manages background tasks under supervision, using settings similar to the API server for generative AI features.
 
-### **Relational Database (PostgreSQL)**
+#### **Relational Database (PostgreSQL)**
 - **Image:** `postgres:15.2-alpine`
 - **Role:** Hosts the PostgreSQL database.
 
-### **PGAdmin**
+#### **PGAdmin**
 - **Image:** `dpage/pgadmin4`
 - **Role:** Provides a web-based administration interface for PostgreSQL.
 
-## Web front-end
+### Web front-end
 [Docker file](https://github.com/svoi-fr/mirai/blob/main/web/Dockerfile)
 These are responsible for serving the [front-end]().
-### **Web Server**
+#### **Web Server**
 - **Image:** `danswer/danswer-web-server:latest`
 - **Role:** Hosts the web server front end.
 
-### **Nginx**
+#### **Nginx**
 - **Image:** `nginx:1.23.4-alpine`
 - **Role:** Serves as a reverse proxy and handles static content delivery.
 
-## Embeddings generation
+### Embeddings generation
 [Docker file](https://github.com/svoi-fr/mirai/blob/main/backend/Dockerfile.model_server)
 These run the embedder models.
-### **Inference Model Server**
+#### **Inference Model Server**
 - **Image:** `danswer/danswer-model-server:latest`
 - **Role:** Provides AI model inference capabilities.
 
-### **Indexing Model Server**
+#### **Indexing Model Server**
 [Docker file](https://github.com/svoi-fr/mirai/blob/main/backend/Dockerfile.model_server)
 - **Image:** `danswer/danswer-model-server:latest`
 - **Role:** Dedicated to indexing operations with AI models.
 
-## Vespa AI indexer
+### Vespa AI indexer
 
-### **Index Service (Vespa)**
+#### **Index Service (Vespa)**
 - **Image:** `vespaengine/vespa:8.277.17`
 - **Role:** Handles indexing and search operations.
