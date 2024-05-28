@@ -60,6 +60,70 @@ fd8a5ec4e2ec   danswer/danswer-web-server:latest     "docker-entrypoint.s…"   
 83f81e0fcf7b   danswer/danswer-model-server:latest   "/bin/sh -c 'if [ \"f…"   25 hours ago   Up 25 hours   0.0.0.0:9000->9000/tcp, :::9000->9000/tcp                                                  mirai-inference_model_server-1
 cff82e4154b2   vespaengine/vespa:8.277.17            "/usr/local/bin/star…"    25 hours ago   Up 25 hours   0.0.0.0:8081->8081/tcp, :::8081->8081/tcp, 0.0.0.0:19071->19071/tcp, :::19071->19071/tcp   mirai-index-1
 ```
+## Back-end
+[Docker file](https://github.com/svoi-fr/mirai/blob/main/backend/Dockerfile)
+These run the backend functions, including any background applications such as - including any background modules such as the [Telegram bot application]()
+### **API Server**
+
+- **Image:** `mirai-backend:latest`
+- **Role:** Runs database migrations with Alembic and starts the Uvicorn server hosting the main API.
+- **Dependencies:** Relational database, indexing service, and inference model server.
+- **Key Features:** Configurable authentication, session management, generative AI features, and logging.
+- **Ports:** Exposes port 8080 for API access.
+
+### **Background Service**
+- **Image:** `mirai-backend:latest`
+- **Role:** Manages background tasks under supervision, using settings similar to the API server for generative AI features.
+- **Dependencies:** Relational database, indexing service, inference model server, and indexing model server.
+
+### **Relational Database (PostgreSQL)**
+- **Image:** `postgres:15.2-alpine`
+- **Role:** Hosts the PostgreSQL database.
+- **Ports:** Exposes port 5432.
+- **Storage:** Uses a named volume for persistent data storage.
+
+### **PGAdmin**
+- **Image:** `dpage/pgadmin4`
+- **Role:** Provides a web-based administration interface for PostgreSQL.
+- **Dependencies:** Relational database.
+- **Storage:** Uses its own named volume for user settings and data.
 
 
+## Web front-end
+[Docker file](https://github.com/svoi-fr/mirai/blob/main/web/Dockerfile)
+These are responsible for serving the [front-end]().
+### **Web Server**
+- **Image:** `danswer/danswer-web-server:latest`
+- **Role:** Hosts the web server front end.
+- **Dependencies:** API server.
+- **Environment Variables:** Manages internal URL and domain configurations for web interactions.
 
+### **Nginx**
+- **Image:** `nginx:1.23.4-alpine`
+- **Role:** Serves as a reverse proxy and handles static content delivery.
+- **Dependencies:** API server, web server.
+- **Ports:** Exposes ports 80 and 3000.
+- **Configuration:** Uses a custom startup script to ensure operational compatibility across platforms.
+
+## Embeddings generation
+[Docker file](https://github.com/svoi-fr/mirai/blob/main/backend/Dockerfile.model_server)
+These run the embedder models.
+### **Inference Model Server**
+- **Image:** `danswer/danswer-model-server:latest`
+- **Role:** Provides AI model inference capabilities.
+- **Ports:** Exposes port 9000 for model server access.
+- **Configuration:** Includes settings for log levels and operational parameters for machine learning models.
+
+### **Indexing Model Server**
+[Docker file](https://github.com/svoi-fr/mirai/blob/main/backend/Dockerfile.model_server)
+- **Image:** `danswer/danswer-model-server:latest`
+- **Role:** Dedicated to indexing operations with AI models.
+- **Ports:** Also exposes port 9000 and is specifically configured for indexing tasks.
+
+## Vespa AI indexer
+
+### **Index Service (Vespa)**
+- **Image:** `vespaengine/vespa:8.277.17`
+- **Role:** Handles indexing and search operations.
+- **Ports:** Exposes ports 19071 and 8081.
+- **Storage:** Utilizes a named volume for persistent storage of index data.
