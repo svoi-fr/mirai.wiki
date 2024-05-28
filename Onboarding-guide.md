@@ -40,8 +40,6 @@ TELEGRAM_API_HASH=<MTProto api hash>
 AUTH_TYPE=basic
 ```
 
-Note that the stack is very resource-hungry, requiring minimum 16 gig of RAM - and hanging the CPU if any indexing jobs are run. So it is not advised to attempt to launch the entire thing locally. Instead, you can set up an SSH tunnel to the server that the stack is running on, and launch most components locally.
-
 ## Docker compositor set-up
 The stack can be brought up running the following command from mirai/deployment/docker_compose.
 ```
@@ -61,7 +59,7 @@ fd8a5ec4e2ec   danswer/danswer-web-server:latest     "docker-entrypoint.s…"   
 cff82e4154b2   vespaengine/vespa:8.277.17            "/usr/local/bin/star…"    25 hours ago   Up 25 hours   0.0.0.0:8081->8081/tcp, :::8081->8081/tcp, 0.0.0.0:19071->19071/tcp, :::19071->19071/tcp   mirai-index-1
 ```
 ### Back-end
-[Docker file](https://github.com/svoi-fr/mirai/blob/main/backend/Dockerfile)
+[backend/Dockerfile](https://github.com/svoi-fr/mirai/blob/main/backend/Dockerfile)
 These run the backend functions, including any background applications such as - including any background modules such as the [Telegram bot application]()
 #### **API Server**
 
@@ -81,7 +79,7 @@ These run the backend functions, including any background applications such as -
 - **Role:** Provides a web-based administration interface for PostgreSQL.
 
 ### Web front-end
-[Docker file](https://github.com/svoi-fr/mirai/blob/main/web/Dockerfile)
+[web/Dockerfile](https://github.com/svoi-fr/mirai/blob/main/web/Dockerfile)
 These are responsible for serving the [front-end]().
 #### **Web Server**
 - **Image:** `danswer/danswer-web-server:latest`
@@ -92,14 +90,14 @@ These are responsible for serving the [front-end]().
 - **Role:** Serves as a reverse proxy and handles static content delivery.
 
 ### Embeddings generation
-[Docker file](https://github.com/svoi-fr/mirai/blob/main/backend/Dockerfile.model_server)
+[backend/Dockerfile.model_server](https://github.com/svoi-fr/mirai/blob/main/backend/Dockerfile.model_server)
 These run the embedder models.
 #### **Inference Model Server**
 - **Image:** `danswer/danswer-model-server:latest`
 - **Role:** Provides AI model inference capabilities.
 
 #### **Indexing Model Server**
-[Docker file](https://github.com/svoi-fr/mirai/blob/main/backend/Dockerfile.model_server)
+[backend/Dockerfile.model_server](https://github.com/svoi-fr/mirai/blob/main/backend/Dockerfile.model_server)
 - **Image:** `danswer/danswer-model-server:latest`
 - **Role:** Dedicated to indexing operations with AI models.
 
@@ -108,3 +106,21 @@ These run the embedder models.
 #### **Index Service (Vespa)**
 - **Image:** `vespaengine/vespa:8.277.17`
 - **Role:** Handles indexing and search operations.
+
+## Local development tools
+The full stack is very resource-hungry, requiring minimum 16 gig of RAM - and hanging the CPU if any indexing jobs are run. So it is not advised to attempt to launch the entire thing locally. Instead, you can set up an SSH tunnel to the server that the stack is running on, and launch most components locally.
+
+### Installing the requirements
+Setting up the environment for local development is described in file [CONTRIBUTING.md](https://github.com/svoi-fr/mirai/blob/main/CONTRIBUTING.md).
+
+### Plugging into running MirAI instance using SSH tunnel
+A convenience script is set-up for launching the web front-end locally in [web/local_launch.sh](https://github.com/svoi-fr/mirai/blob/main/web/local_launch.sh) - you can launch it, and if you have SSH access it should tunnel the 8080 backend port to your localhost. Then you can access the web front-end from your browser on http://localhost:3000.
+
+### Developing LLM/RAG modules
+A CLI client with access to MirAI chat system is in [backend/chattest.py](https://github.com/svoi-fr/mirai/blob/main/backend/chattest.py). Currently it can be executed on the same machine as the stack is running on - but could probably be launched through an SSH tunnel, similarly to the web front-end. It needs to access the 8080 port of a running backend instance - and model server on port 9000. It's function is to launch a chat session in the terminal - and it could be used to to query various LLM and RAG functions.
+
+#### LLM flow
+Chat session is initiated by calling [backend/danswer/db/chat.py:create_chat_session](https://github.com/svoi-fr/mirai/blob/main/backend/danswer/db/chat.py). 
+
+#### Vespa AI flow
+
